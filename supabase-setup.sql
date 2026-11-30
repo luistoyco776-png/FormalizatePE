@@ -6,12 +6,14 @@ create extension if not exists pgcrypto;
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   email text not null,
-  nombre_mype text not null default 'Mi Bodega Pro',
+  nombre_mype text not null default 'Mi emprendimiento',
   legal_figure text,
   diagnostic_answers jsonb not null default '{}'::jsonb,
+  business_profile jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now()
 );
 alter table public.profiles add column if not exists diagnostic_answers jsonb not null default '{}'::jsonb;
+alter table public.profiles add column if not exists business_profile jsonb not null default '{}'::jsonb;
 alter table public.profiles enable row level security;
 drop policy if exists "profiles_select_own" on public.profiles;
 drop policy if exists "profiles_update_own" on public.profiles;

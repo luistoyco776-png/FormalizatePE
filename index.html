@@ -97,7 +97,7 @@
       <nav aria-label="Navegación principal"><ul id="sidebar-nav" class="nav-list"></ul></nav>
       <div class="sidebar-bottom">
         <div class="source-note"><i data-lucide="badge-check"></i><div><strong>Orientación informativa</strong><span>Basada en referencias de entidades públicas. Los costos son referenciales.</span></div></div>
-        <div class="demo-tag"><span class="demo-dot"></span> Modo demostración</div>
+        <div class="demo-tag"><span class="demo-dot"></span> <span id="sidebar-mode-label">Modo demostración</span></div>
       </div>
     </aside>
 
@@ -106,12 +106,20 @@
         <div class="header-context">
           <button id="mobile-menu-btn" class="icon-button mobile-menu-btn" type="button" aria-label="Abrir menú"><i data-lucide="menu"></i></button>
           <div class="header-project-icon"><i data-lucide="store"></i></div>
-          <div class="header-project"><span>EMPRENDIMIENTO ACTUAL</span><strong id="header-business">Mi Bodega Pro</strong></div>
+          <div class="header-project"><span>EMPRENDIMIENTO ACTUAL</span><strong id="header-business">Tu emprendimiento</strong></div>
         </div>
         <div class="header-actions">
           <span id="session-chip" class="demo-chip"><span class="demo-dot"></span> Invitado demo</span>
-          <div id="user-avatar" class="avatar" aria-hidden="true">IN</div>
-          <button id="logout-btn" class="logout-btn" type="button"><i data-lucide="log-out"></i><span>Cerrar sesión</span></button>
+          <div class="profile-menu-wrap">
+            <button id="user-avatar" class="avatar avatar-trigger" type="button" aria-label="Abrir menú de usuario" aria-haspopup="true" aria-expanded="false">IN</button>
+            <div id="profile-menu" class="profile-menu hidden" role="menu">
+              <div class="profile-menu-heading"><strong id="menu-user-label">Tu espacio</strong><span id="menu-user-email">Modo invitado</span></div>
+              <button type="button" data-user-action="business" role="menuitem"><i data-lucide="store"></i><span><strong>Mi emprendimiento</strong><small>Datos y personalización de tu ruta</small></span></button>
+              <button type="button" data-user-action="account" role="menuitem"><i data-lucide="user-round"></i><span><strong>Mi cuenta</strong><small>Información de acceso</small></span></button>
+              <div class="profile-menu-divider"></div>
+              <button type="button" data-user-action="logout" role="menuitem"><i data-lucide="log-out"></i><span><strong>Cerrar sesión</strong></span></button>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -120,7 +128,10 @@
       <main class="page-content">
         <section id="tab-progreso" data-tab-panel="progreso" class="tab-panel">
           <div id="wizard"></div>
+          <div id="diagnosis-result" class="hidden"></div>
+          <div id="business-setup" class="hidden"></div>
           <div id="board" class="hidden"></div>
+          <div id="account-screen" class="hidden"></div>
         </section>
         <section id="tab-boveda" data-tab-panel="boveda" class="tab-panel hidden"></section>
         <section id="tab-guias" data-tab-panel="guias" class="tab-panel hidden"></section>
